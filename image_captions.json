@@ -1,0 +1,302 @@
+[
+  {
+    "paper_id": "0000",
+    "page": 0,
+    "filename": "extracted_images/0000_p0_1.png",
+    "caption": "This image shows the GitHub logo, commonly referred to as the \"Octocat\" icon in its simplified form. It is a vector graphic/icon consisting of a black circle with a white silhouette of a cat-like figure (with pointed ears and a tail) cut out from the center. This icon is typically used in academic papers to indicate that associated code, data, or software is hosted on GitHub, often accompanying a repository link or citation."
+  },
+  {
+    "paper_id": "0000",
+    "page": 0,
+    "filename": "extracted_images/0000_p0_2.png",
+    "caption": "This image is a digital illustration/icon, specifically an emoji graphic rather than a data chart or diagram. It depicts the \"hugging face\" emoji, characterized by a yellow circular face with closed happy eyes, an open smiling mouth showing a red tongue, and two hands raised on either side as if offering a hug or embrace gesture. This type of image is typically used in papers related to emoji analysis, sentiment/emotion recognition research, human-computer interaction studies, or social media communication research rather than representing quantitative data."
+  },
+  {
+    "paper_id": "0001",
+    "page": 1,
+    "filename": "extracted_images/0001_p1_0.png",
+    "caption": "This is a two-stage architecture diagram illustrating a \"compile once, run locally\" workflow for neural program generation. In the top cloud-based stage, a natural language description (\"Classify if this is urgent\") is fed into a \"Neural Compiler\" that outputs a \"Neural Program\" consisting of two components: discrete text and a continuous LoRA (low-rank adaptation) module. In the bottom local-execution stage, this compiled neural program is passed to a \"Neural Interpreter\" that processes new input text (e.g., \"Need your signature by EOD!\") to produce a classification output (\"Urgent\"), demonstrating how a single cloud-compiled program can be reused for efficient local inference."
+  },
+  {
+    "paper_id": "0004",
+    "page": 0,
+    "filename": "extracted_images/0004_p0_0.png",
+    "caption": "This image is a logo graphic, not a data chart or diagram. It features the stylized wordmark \"CityU\" in bold white lettering, set against a parallelogram-shaped background that transitions in color from orange on the left to deep red/maroon on the right. This appears to be the institutional logo for City University (likely City University of Hong Kong), commonly used in academic papers for branding or affiliation purposes on title pages, presentations, or official documents."
+  },
+  {
+    "paper_id": "0004",
+    "page": 0,
+    "filename": "extracted_images/0004_p0_1.jpeg",
+    "caption": "This is a circular institutional logo/emblem, specifically the official seal of Tsinghua University. The design features a purple five-pointed star at the center surrounded by a ring divided into segments containing Chinese characters (\u81ea\u5f3a\u4e0d\u606f, \u539a\u5fb7\u8f7d\u7269 - meaning \"self-discipline and social commitment\" or \"strive for excellence and virtuous conduct\"), encircled by rope-pattern borders, with \"TSINGHUA UNIVERSITY\" in English and \"\u6e05\u534e\u5927\u5b66\" in Chinese characters along the outer ring, and the founding year \"1911\" displayed at the bottom."
+  },
+  {
+    "paper_id": "0004",
+    "page": 0,
+    "filename": "extracted_images/0004_p0_3.png",
+    "caption": "This image is an institutional emblem or crest, likely representing a university or academic organization, rather than a data visualization typical of academic papers (such as a chart or graph). The shield is divided into gold and purple halves, featuring a stylized phoenix or bird design that combines traditional Chinese artistic motifs with heraldic shield conventions. Below the shield is a decorative scroll/banner containing four ancient Chinese pictographic characters, suggesting the institution has ties to Chinese cultural or educational heritage."
+  },
+  {
+    "paper_id": "0004",
+    "page": 1,
+    "filename": "extracted_images/0004_p1_0.png",
+    "caption": "This figure is a set of four line plots comparing the training dynamics of two reinforcement learning methods, DemoPSD (ours, blue) and SDPO (orange), across four different domains: Biology, Chemistry, Material, and Physics. Each subplot shows \"Actor entropy (nats)\" on the y-axis versus \"Training step\" on the x-axis, with lighter shaded lines representing raw/noisy data and bold lines showing smoothed trends.\n\nAcross all four domains, DemoPSD consistently maintains higher actor entropy than SDPO throughout training, indicating greater policy diversity/exploration is preserved by the proposed method compared to the baseline."
+  },
+  {
+    "paper_id": "0004",
+    "page": 1,
+    "filename": "extracted_images/0004_p1_1.png",
+    "caption": "This is a set of four line plots comparing the validation accuracy (best@16 metric) achieved by three training methods\u2014DemoPSD (ours), SDPO, and GRPO\u2014across training steps in four different subject domains: Biology, Chemistry, Material, and Physics. In each subplot, DemoPSD (blue line) generally shows an upward trend and ultimately surpasses SDPO (orange) and GRPO (green), which tend to plateau or decline over training steps, indicating that DemoPSD achieves higher final validation accuracy across all four domains."
+  },
+  {
+    "paper_id": "0006",
+    "page": 2,
+    "filename": "extracted_images/0006_p2_1.png",
+    "caption": "This image is a top-down (bird's-eye view) illustration or diagram of a red car, likely used to represent a vehicle in a schematic or technical context. The illustration shows key structural details visible from above, including the windshield, side windows, doors, and four wheels positioned at the corners. This type of graphic is commonly used in academic papers related to automotive engineering, traffic simulation, autonomous vehicle systems, or parking/spatial studies to represent a vehicle as a simplified icon within larger diagrams."
+  },
+  {
+    "paper_id": "0006",
+    "page": 2,
+    "filename": "extracted_images/0006_p2_2.png",
+    "caption": "This is a diagram illustrating a vehicle sensor detection concept, likely used in autonomous driving or ADAS (Advanced Driver Assistance Systems) research. It shows a top-down view of two cars (black and red) with multiple orange arrows radiating from the front of the red car, representing sensor detection rays, radar/lidar field of view, or object detection range diverging outward at different angles. The diagram likely illustrates how a vehicle's sensing system detects or tracks objects in its forward path."
+  },
+  {
+    "paper_id": "0006",
+    "page": 2,
+    "filename": "extracted_images/0006_p2_4.png",
+    "caption": "This image is a top-down schematic diagram (illustration) of a car, rendered in a simplified vector graphic style. It depicts the vehicle's aerial view in red, showing key structural elements including four wheels at the corners, front and rear windshields, side windows, and a central sunroof/roof panel. This type of illustration is commonly used in academic papers related to automotive engineering, autonomous vehicle systems, or traffic/parking studies to represent a generic vehicle from a bird's-eye perspective."
+  },
+  {
+    "paper_id": "0006",
+    "page": 2,
+    "filename": "extracted_images/0006_p2_5.png",
+    "caption": "This is a diagram consisting of three identical top-down illustrations of a red car, arranged vertically down the image. Each successive car is rotated slightly more clockwise than the one above it, creating a sequence that suggests rotational movement or a turning motion. This type of figure is commonly used to illustrate concepts such as vehicle steering, path trajectory, or rotational transformation in a top-view perspective, often found in papers related to autonomous driving, robotics, or motion planning."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_2.jpeg",
+    "caption": "This is a photograph, not a chart, diagram, or data plot. It depicts a storefront facade with a hand-painted sign reading \"MORNING BREW CANTINA\" set within a dark-framed window and door structure, built into a red brick building. The image shows the shop's interior visible through the windows, filled with various objects on shelves and illuminated by warm interior lighting, with potted plants flanking the entrance on the sidewalk below."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_3.jpeg",
+    "caption": "This image is a photograph, not a chart, diagram, or plot. It depicts the exterior storefront of a caf\u00e9 called \"Morning-Brew Cantina,\" featuring dark green-painted wood framing, large glass windows revealing an interior with pendant lighting and patrons, and a wooden sign with the establishment's name. The scene includes sidewalk seating with small round tables, wooden chairs, and potted topiary plants and flowers flanking the entrance, set against a brick building facade with black-framed windows above."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_4.jpeg",
+    "caption": "This is a macro photograph, not a diagram or chart. It depicts a dandelion seed head (Taraxacum) in its spherical \"clock\" stage, where numerous individual seeds with feathery pappus structures radiate outward in a symmetrical pattern from a central receptacle. Fine water droplets are visible clinging to the seed filaments, and the image uses a shallow depth of field with a blurred green background to emphasize the intricate structural detail of the seed head."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_5.jpeg",
+    "caption": "This image is not a data chart or diagram but rather appears to be an abstract photographic image, likely a macro photograph of colored ink or dye dispersing in water (or a similar liquid medium). The image shows fluid, organic swirling patterns in vivid blues, teals, purples, and greens against a soft pink and yellow gradient background, with the ink forming brain-like folds and billowing plume structures characteristic of high-speed or macro fluid dynamics photography. Such images are sometimes used in academic contexts to illustrate fluid mixing, turbulence, or diffusion processes, or as artistic/conceptual visuals in papers about color, texture, or generative art."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_6.jpeg",
+    "caption": "This image appears to be a macro photograph or artistic visualization rather than a traditional data chart or diagram, likely used in an academic paper to illustrate a concept such as fluid dynamics, ink diffusion, or color mixing processes. The image shows swirling, organic textures in vivid blue, teal, purple, and pink hues, resembling ink or dye dispersing in a liquid medium, with billowy, cloud-like formations and fine thread-like tendrils extending outward. Such imagery is often used in papers on fluid mechanics, diffusion processes, or as a visual metaphor in interdisciplinary research (e.g., illustrating turbulence, mixing phenomena, or abstract concepts in materials science)."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_7.jpeg",
+    "caption": "This image is a photograph, likely captured through high-speed macro photography, depicting the diffusion of colored ink or dye in water. The image shows a fluid dynamics phenomenon where purple/violet ink transitions into vibrant blue/cyan hues, forming billowing, cloud-like plumes with intricate turbulent structures against a light pastel background. This type of image is commonly used in fluid mechanics research to illustrate diffusion patterns, turbulent mixing, or vortex formation in liquid media."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_8.jpeg",
+    "caption": "This image is a photograph, not a chart or diagram, depicting the diffusion of colored ink or dye in water. The image captures billowing, cloud-like formations in vivid blue with accents of purple and pink/magenta, creating an abstract fluid dynamics visualization. This type of image is commonly used in academic papers to illustrate concepts of fluid mixing, diffusion processes, turbulence, or as a visual metaphor for concepts like dispersion or Brownian motion in physics or chemistry contexts."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_9.jpeg",
+    "caption": "This image appears to be a photograph capturing the diffusion of blue and purple ink or dye in water, rather than a traditional academic chart or plot. The image shows billowing, cloud-like tendrils of vibrant blue and violet color spreading against a lighter, pastel-toned background, illustrating fluid dynamics or diffusion patterns.\n\nThis type of image is commonly used in academic papers to visually demonstrate concepts such as turbulent flow, mixing processes, diffusion coefficients, or fluid dynamics phenomena in physics or chemistry research."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_10.jpeg",
+    "caption": "This image is a photograph or macro capture depicting diffused colored smoke or ink dispersing in a liquid medium, likely used to illustrate fluid dynamics, diffusion processes, or turbulence patterns. The composition features soft, blended gradients of blue, cyan, and violet hues with a textured, cloud-like appearance, suggesting it may be used as a visual example of fluid mixing, dye diffusion experiments, or as an abstract background/illustrative figure in a paper discussing flow visualization techniques."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_11.jpeg",
+    "caption": "This is a close-up macro photograph of a dandelion seed head (Taraxacum species) in its post-flowering \"clock\" stage, where the seeds have formed a spherical structure with feathery white pappus attachments. The image shows the characteristic radial symmetry of the seed head, with a golden-brown center transitioning to white fluffy filaments at the periphery, photographed against a blurred dark green background that provides contrast to isolate the subject. This type of photograph is typically used in botanical or biological contexts to illustrate seed dispersal mechanisms, plant morphology, or wind-dispersal adaptations in academic literature."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_12.jpeg",
+    "caption": "This image appears to be a visualization of random noise or a high-frequency texture pattern, likely generated as part of an academic figure demonstrating noise, adversarial perturbations, or a raw signal visualization. It consists of densely packed, multicolored speckled pixels with no discernible structure, shapes, or objects, suggesting it could represent statistical noise, an unprocessed data sample, or an artifact from a computational process such as an adversarial attack or generative model output before convergence."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_13.jpeg",
+    "caption": "This image appears to be a visualization of random noise or a dense scatter/texture pattern, likely representing high-frequency visual noise, an adversarial perturbation pattern, or a texture synthesis result. The image consists of thousands of small, colorful, granular speckles distributed uniformly across the entire frame, with colors spanning a broad spectrum (blues, greens, tans, pinks, and whites) but no discernible structure, objects, or gradients. This type of image commonly appears in machine learning papers to illustrate concepts like input noise, adversarial examples, feature map visualizations, or the output of certain generative/statistical processes before convergence to a coherent pattern."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_14.jpeg",
+    "caption": "This image is a photograph (likely a wildlife or nature photograph rather than a data visualization) depicting a tiger walking directly toward the camera, captured in a frontal, symmetrical pose. The image is characterized by dramatic golden-orange backlighting, suggesting it was taken during sunrise or sunset, with the background significantly blurred (bokeh effect) to emphasize the tiger's sharply focused face and front body. This type of image would typically appear in an academic paper as an illustrative example in fields such as wildlife biology, conservation studies, or computer vision research (e.g., as a sample input for object detection or animal recognition algorithms)."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_15.jpeg",
+    "caption": "This image is a wildlife photograph, not a chart, diagram, or plot. It depicts a Bengal tiger (Panthera tigris) captured mid-stride while walking through tall grass, with its head oriented directly toward the camera in a frontal, direct-gaze pose. The photo showcases fine detail in the animal's fur patterning, whisker structure, and facial musculature, with a shallow depth of field that blurs the background vegetation while keeping the tiger in sharp focus, likely used in the paper to illustrate topics related to animal morphology, camouflage patterns, or wildlife photography/imaging techniques."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_16.jpeg",
+    "caption": "This image shows a uniform, textured surface with a mottled olive-green coloration and subtle vignetting (darker corners with a lighter center). It appears to be a close-up photograph or scan of a fabric, felt, or similar material texture rather than a data visualization, chart, or diagram. There is no discernible data, labels, axes, or structured information present in this image."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_17.jpeg",
+    "caption": "This image is a macro photograph, not a chart or diagram, depicting a dandelion seed head (Taraxacum genus) in its post-flowering \"clock\" stage. The photo captures the intricate structure of the pappus\u2014the fine, feathery bristles attached to individual achenes (seeds)\u2014arranged radially around a central brown receptacle, with the fresh green stem visible below. Such images are typically used in botanical or biological literature to illustrate seed dispersal mechanisms, structural biology of wind-dispersed seeds, or plant reproductive morphology."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_18.jpeg",
+    "caption": "This image appears to be a heatmap or density plot showing a diffuse, cloud-like distribution of intensity values. The central rectangular region displays warm orange/amber tones with mottled, textured variation, suggesting a concentration of measured values or activity, while the surrounding area shows a dark, noisy background (grayish-black) representing lower magnitude or baseline readings. The overall grainy texture and gradient falloff from center to edges is characteristic of visualizations used in fields like thermal imaging, spatial statistics, or signal intensity mapping (e.g., astronomical data, sensor readings, or neural activation maps)."
+  },
+  {
+    "paper_id": "0007",
+    "page": 0,
+    "filename": "extracted_images/0007_p0_19.jpeg",
+    "caption": "This image is a photograph, not a chart, diagram, or data plot. It depicts the exterior storefront of a caf\u00e9 or coffee shop called \"Morning-Brew Cantina,\" featuring a dark navy-painted facade with a gold and black signboard, large glass windows revealing a warmly lit interior with pendant lighting, and symmetrical potted topiary plants flanking the entrance on the sidewalk."
+  },
+  {
+    "paper_id": "0007",
+    "page": 2,
+    "filename": "extracted_images/0007_p2_6.png",
+    "caption": "This is a 3D surface/waterfall plot showing activation magnitudes across a transformer model's hidden states at timestep t=0. The plot has three axes: \"channel\" (0-1600, representing hidden dimension indices), \"token\" (0-30, representing sequence positions), and a vertical axis (0-8) representing activation values. The visualization reveals distinct high-magnitude activation spikes (shown in red/orange) concentrated at specific channel indices (around channel 1200-1300) that persist across most tokens, which is characteristic of outlier features or \"rogue dimensions\" observed in large language models\u2014channels that consistently exhibit unusually large activation values compared to the general activation distribution (shown in blue-green colors)."
+  },
+  {
+    "paper_id": "0007",
+    "page": 2,
+    "filename": "extracted_images/0007_p2_7.png",
+    "caption": "This is a 3D surface plot showing activation values across three dimensions: channel (0-1600+), token (0-30), and magnitude (0-8+). The visualization reveals a striking pattern where most channels show relatively low, noisy activation values (displayed in blue/green/yellow coloring), while a specific range of channels (roughly 1200-1400) exhibits dramatically higher activation magnitudes (shown in dark red), forming a prominent ridge or wall-like structure across all token positions. This type of visualization is commonly used in deep learning interpretability research to identify outlier channels or \"activation spikes\" in transformer models, where certain dimensions consistently show anomalously high values compared to others, potentially indicating specialized or privileged channels in the network's internal representations."
+  },
+  {
+    "paper_id": "0007",
+    "page": 2,
+    "filename": "extracted_images/0007_p2_9.png",
+    "caption": "This is a 3D surface/ridgeline plot titled \"cond,\" displaying multiple overlapping data series rendered as spiky, high-frequency waveforms across a two-dimensional base plane. The z-axis is scaled from 0.0 to 0.5, and the visualization uses a multi-color scheme (red, orange, yellow, green, blue, cyan) to differentiate between numerous individual traces or conditions plotted along the depth axis. The dense, jagged peaks suggest this represents noisy or highly variable data\u2014possibly signal amplitudes, probability densities, or condition numbers across multiple trials or parameters\u2014with a blue baseline grid visible beneath the spikes."
+  },
+  {
+    "paper_id": "0007",
+    "page": 2,
+    "filename": "extracted_images/0007_p2_10.jpeg",
+    "caption": "This image is a 3D surface/waterfall plot titled \"uncond,\" likely representing an unconditional probability distribution or spectral density across two independent variables. The plot displays a series of overlapping line traces extending across the depth axis, with the z-axis (vertical) scaled from 0.0 to 0.5 representing probability, magnitude, or intensity values. The visualization uses a color gradient (blue to red/orange) to highlight peaks and variations, with a notable spike in dark red appearing prominently on the left side, suggesting a significant anomaly or concentrated value in that region compared to the relatively uniform blue baseline across the rest of the surface."
+  },
+  {
+    "paper_id": "0008",
+    "page": 0,
+    "filename": "extracted_images/0008_p0_7.jpeg",
+    "caption": "This image is a flat-style icon illustration, not a data chart or plot, depicting a friendly cartoon robot face and upper body. The design features a light blue color scheme with a rounded rectangular head containing a screen-like face with simple dot eyes, pink circular cheek blushes, a small line mouth, an antenna topped with a yellow sphere, and side ear-like protrusions in coral pink, with a torso panel showing a yellow rectangular display element."
+  },
+  {
+    "paper_id": "0008",
+    "page": 0,
+    "filename": "extracted_images/0008_p0_8.png",
+    "caption": "This is a network diagram illustrating a hub-and-spoke (star) topology, where a central red node is directly connected to six immediately surrounding nodes (each highlighted with a peach/cream colored ring, suggesting they are directly linked neighbors). Additional gray nodes are scattered around the periphery without any visible connections, representing unconnected or unrelated nodes in the broader network. The figure likely illustrates a concept in graph theory or network analysis, such as node centrality, degree distribution, or the identification of a node's immediate neighborhood within a larger, sparsely connected network."
+  },
+  {
+    "paper_id": "0012",
+    "page": 1,
+    "filename": "extracted_images/0012_p1_0.png",
+    "caption": "This is a block diagram illustrating a hybrid quantum-classical neural network architecture for sensor fusion, likely applied to human activity recognition tasks. The diagram shows two parallel input streams (Accelerometer and Gyroscope sensor signals) each processed by separate CNN Encoders, whose outputs are fed into a Quantum Circuit Fusion module implementing a Variational Quantum Circuit (VQC) with five qubits, each initialized with RX rotation gates followed by a cascade of controlled-NOT (CNOT) entangling gates. The fused quantum representation then passes through an Adapter Block and Classifier Block to produce a final Prediction output."
+  },
+  {
+    "paper_id": "0012",
+    "page": 1,
+    "filename": "extracted_images/0012_p1_1.png",
+    "caption": "This is a quantum circuit diagram illustrating a variational quantum circuit (VQC) architecture for a quantum machine learning model, operating on 8 qubits (q0\u2013q7). The circuit consists of an Angle Embedding layer using RX gates to encode classical input data, followed by three sequential Entangling layers (L1, L2, L3), each containing parameterized single-qubit Rot gates combined with CNOT gates arranged in different nearest-neighbor connectivity patterns to create entanglement between qubits. The circuit concludes with measurement operations on each qubit, yielding expectation values of the Pauli-Z operator (<Z>) as the output."
+  },
+  {
+    "paper_id": "0013",
+    "page": 0,
+    "filename": "extracted_images/0013_p0_0.jpeg",
+    "caption": "This image is a flat-design icon/pictogram, commonly used as a conceptual illustration rather than a data chart or plot. It depicts a stylized computer processor chip (CPU) rendered as a blue square with pin connectors extending from all four sides, with a human brain graphic centered on the chip's surface. The image visually represents the concept of artificial intelligence, machine learning, or neural computing\u2014symbolizing the integration of brain-like cognitive processing with computer hardware/circuitry."
+  },
+  {
+    "paper_id": "0013",
+    "page": 0,
+    "filename": "extracted_images/0013_p0_3.jpeg",
+    "caption": "This is a diagram consisting of three overlapping colored circles (blue, green, and purple), similar to a Venn diagram layout, though the circles do not actually overlap. Each circle contains a collection of shapes\u2014predominantly circles with a few squares/rectangles arranged in small clusters\u2014suggesting the figure may represent grouped data, clustering results, or categorical distributions across three different sets or conditions.\n\nThe blue circle contains circles with a horizontal row of small rectangles, the green circle contains circles with a vertical column of small rectangles plus one square, and the purple circle contains circles with a vertical pair of rectangles. This type of visualization is often used in academic papers to illustrate set-based groupings, categorical comparisons, or symbolic representations of data clusters (e.g., in machine learning, statistics, or conceptual modeling contexts)."
+  },
+  {
+    "paper_id": "0013",
+    "page": 0,
+    "filename": "extracted_images/0013_p0_4.jpeg",
+    "caption": "This is a diagram depicting a gauge or speedometer-style meter, commonly used to visualize a measurement or risk level. The semicircular scale is divided into four segments transitioning from light blue (low) through pale orange to dark red (high), representing an increasing gradient of intensity, risk, or performance level. A gray needle points toward the upper-right portion of the scale, indicating a reading in the high orange-to-red range, suggesting an elevated or critical value on whatever metric is being measured."
+  },
+  {
+    "paper_id": "0013",
+    "page": 2,
+    "filename": "extracted_images/0013_p2_11.png",
+    "caption": "This image is a flat-style icon illustration, not a data chart or plot. It depicts a magnifying glass with a light blue circular lens outlined in dark purple, and a brown handle extending diagonally to the lower right. Such icons are commonly used in academic papers or presentations to symbolically represent concepts like \"search,\" \"analysis,\" \"investigation,\" or \"zoom/detail view\" rather than to convey quantitative data."
+  },
+  {
+    "paper_id": "0014",
+    "page": 0,
+    "filename": "extracted_images/0014_p0_0.jpeg",
+    "caption": "This is a conceptual diagram illustrating a three-stage pipeline for training embodied AI/robot perception systems. The figure shows: (1) \"Passive Ego-Video,\" a filmstrip of first-person indoor scene frames; (2) \"Intent-aware Motion,\" pairs of before/after images (color-coded in blue, red, green) representing learned motion transitions tied to specific intents/tasks; and (3) \"Active Robot Perception,\" a photo-realistic scene with a quadruped robot (Boston Dynamics-style) shown in multiple translucent overlaid poses performing different tasks, each labeled with a natural language instruction (e.g., \"what is on the sofa?\", \"Find a book from the book stack to read\", \"Warm the food in the microwave\"). The diagram conceptually demonstrates how passive video observation is transformed into intent-driven motion understanding, which then enables active, instruction-following robot navig"
+  },
+  {
+    "paper_id": "0016",
+    "page": 1,
+    "filename": "extracted_images/0016_p1_0.png",
+    "caption": "This is a photograph, not a chart or diagram, depicting two chestnut-colored horses with matching white blaze markings on their foreheads standing side-by-side, facing the camera directly in a grassy field. A mixed-breed dog with a tan and black coat stands to the right of the horses, also facing the camera with an open mouth in what appears to be a happy expression. The background shows a tree line, additional trees, a fence, and a partly cloudy blue sky, suggesting the setting is a farm or rural pasture on a clear day."
+  },
+  {
+    "paper_id": "0016",
+    "page": 1,
+    "filename": "extracted_images/0016_p1_1.png",
+    "caption": "This image shows a photograph divided by a uniform grid overlay, consisting of evenly spaced horizontal and vertical white lines that create a checkerboard-like pattern of cells across the entire frame. The photograph itself depicts two brown horses with white blaze markings standing side by side in a grassy field, facing the camera, with a dog (tan and black coloring) standing to the right of them, all set against a backdrop of trees and a partly cloudy blue sky. This type of grid overlay is commonly used in academic or technical contexts for image analysis purposes, such as demonstrating spatial sampling, patch-based processing in computer vision, or illustrating segmentation/tiling techniques used in machine learning applications."
+  },
+  {
+    "paper_id": "0016",
+    "page": 1,
+    "filename": "extracted_images/0016_p1_2.png",
+    "caption": "This is a composite visualization showing a grid overlay technique on three animal photographs (two horses\u2014a chestnut and a dark bay\u2014and a dog) merged into a single image, with each figure highlighted using a distinct color tint (orange/brown, blue, and green respectively). The grid pattern divides the image into uniform square cells, with saturation/opacity varying by cell to demarcate the boundaries and silhouettes of each animal against a faded, muted background of grass and trees. This type of figure is commonly used in computer vision papers to illustrate patch-based image segmentation, tokenization for vision transformers, or object detection/attention mapping across a grid."
+  },
+  {
+    "paper_id": "0016",
+    "page": 1,
+    "filename": "extracted_images/0016_p1_3.png",
+    "caption": "This image shows a photograph of a brown horse standing in a grassy field, facing forward with its head lowered toward the camera. The photo has been segmented into a grid of square tiles of varying sizes, creating a mosaic or puzzle-like effect where the image is divided along a diamond/rotated grid pattern, with the tiles arranged to form the overall silhouette of the horse against a white background. This type of figure is commonly used in computer vision papers to illustrate patch-based image processing techniques, such as those used in Vision Transformers (ViT) or image tokenization methods, where an image is divided into discrete patches for analysis."
+  },
+  {
+    "paper_id": "0016",
+    "page": 1,
+    "filename": "extracted_images/0016_p1_4.png",
+    "caption": "This figure is a photograph, specifically a front-facing portrait of a brown horse with a distinctive white blaze marking on its forehead, standing in a grassy field under a blue sky. The image has been divided into a grid of square tiles of varying sizes, giving it a mosaic or puzzle-like appearance, which suggests this may be an example used to illustrate image segmentation, patch-based processing, or a masking/reconstruction technique commonly used in computer vision research (such as demonstrating a vision transformer's patch embedding or an image inpainting method)."
+  },
+  {
+    "paper_id": "0016",
+    "page": 1,
+    "filename": "extracted_images/0016_p1_5.png",
+    "caption": "This figure shows a photograph of a dog (appears to be a mixed-breed with a black, tan, and brown coat) standing on grass, presented in a grid/mosaic format composed of individual square tiles. The image is deliberately fragmented into a checkerboard-like pattern, with some tiles missing or blank (white), suggesting this is likely an illustration of an image inpainting, masking, or patch-based reconstruction technique, commonly used in computer vision papers to demonstrate methods for filling in missing image regions or patch-based analysis."
+  },
+  {
+    "paper_id": "0019",
+    "page": 0,
+    "filename": "extracted_images/0019_p0_0.png",
+    "caption": "This figure consists of three line plots comparing Pass@k performance against tokens spent (on a logarithmic scale) for coding problems of varying difficulty from LiveCodeBench (LCB Easy, Medium, and Hard, with 67, 89, and 123 problems respectively). Six methods are compared: Starting policy, GRPO, Log-mean-exp (with 16 and 48 samples), Pass@8, and the paper's proposed \"Decomp RL\" method, with the latter shown as a dashed cyan line starting at higher token counts due to its decomposition-based approach requiring more tokens per attempt.\n\n**Note:** As the difficulty increases from Easy to Hard, all methods show substantially lower Pass@k scores, but the relative advantage of Decomp RL becomes more pronounced on Hard problems, where it outperforms all other methods at higher token budgets, despite performing worse on Easy and"
+  }
+]
