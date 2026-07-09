@@ -1,120 +1,108 @@
-# Multimodal RAG Pipeline
+# Multimodal RAG Search System
 
-A retrieval-augmented generation (RAG) system that indexes both **text and images** from academic papers into a single hybrid search pipeline, with a full evaluation framework and a served API.
-
-## Overview
-
-This project builds an end-to-end multimodal retrieval system over a collection of research papers:
-
-- Extracts **text chunks** and **images** from PDFs
-- Generates **captions for images** using a Vision API, so visual content becomes searchable
-- Embeds both text and image captions using **dense** (semantic) and **sparse** (BM25) vectors
-- Stores everything in **Qdrant** as a unified, hybrid-searchable collection
-- Fuses dense + sparse results using **Reciprocal Rank Fusion (RRF)**
-- Reranks fused candidates with a **cross-encoder** for higher precision
-- Serves the pipeline via a **FastAPI** app instrumented with **Prometheus metrics**
-- Includes a custom **evaluation framework** (Hit@K, MRR, NDCG@K) to measure retrieval quality
+A production-style Retrieval-Augmented Generation (RAG) system that indexes and searches across both **text and images** extracted from research paper PDFs. Retrieval combines dense semantic search and sparse (BM25) keyword search, fused with Reciprocal Rank Fusion (RRF), and refined with a cross-encoder reranker — served through a FastAPI microservice with health checks and Prometheus metrics.
 
 ## Architecture
 
 ```
-PDFs
- ├── Text extraction ──► Text chunks ──┐
- └── Image extraction ─► Vision captions┘
-                                        ▼
-                         Dense embeddings (SentenceTransformer)
-                         Sparse embeddings (BM25 via fastembed)
-                                        ▼
-                              Qdrant (hybrid collection)
-                                        ▼
-                    Query ──► RRF Fusion (dense + sparse)
-                                        ▼
-                         Cross-Encoder Reranking (top candidates)
-                                        ▼
-                              Final ranked results
-                                        ▼
-                    FastAPI (/search, /health, /metrics)
+PDFs (papers/)
+   |
+   |-- extract_content.py / extract_images.py   -> text chunks + extracted images
+   |-- caption_images.py / caption_images_gemini.py -> vision-model captions for images
+   |-- generate_embeddings.py                   -> dense embeddings (all-MiniLM-L6-v2)
+   |-- upload_to_qdrant.py / upload_to_qdrant_hybrid.py
+   |          -> indexes dense + sparse (BM25) vectors into Qdrant
+   v
+Qdrant (dense + sparse collections: paper_chunks)
+   |
+   |-- hybrid_search.py  -> RRF fusion of dense + sparse candidates
+   |-- main.py (FastAPI)
+         -> /search  : hybrid retrieval -> cross-encoder rerank -> top-k results
+         -> /health   : Qdrant collection health check
+         -> /metrics  : Prometheus metrics (request count, latency, errors)
 ```
 
-**Collection stats:** 369 total points — 319 text chunks + 50 image captions across 20 papers.
+## Pipeline stages
 
-## Tech Stack
+1. **Ingestion** — PDFs in `papers/` are parsed for text and embedded images (`extract_content.py`, `extract_images.py`).
+2. **Image understanding** — Extracted images are captioned using vision-capable LLMs (Claude via `caption_images.py`, Gemini via `caption_images_gemini.py`) so visual content becomes text-searchable.
+3. **Embedding** — Text chunks and image captions are embedded using `all-MiniLM-L6-v2` (`generate_embeddings.py`).
+4. **Indexing** — Dense and sparse (BM25, via `fastembed`) vectors are uploaded to Qdrant as named vectors in the same collection (`upload_to_qdrant_hybrid.py`).
+5. **Retrieval** — At query time, `main.py` runs a dense query and a sparse query in parallel against Qdrant, fuses the two candidate lists with **Reciprocal Rank Fusion**, then reranks the fused candidates with a cross-encoder (`cross-encoder/ms-marco-MiniLM-L-12-v2`) for final precision-ranked results.
+6. **Evaluation** — `eval_dataset.py`, `eval_metrics.py`, and `run_eval.py` support retrieval quality evaluation against a labeled query set.
 
-| Component | Tool |
-|---|---|
-| Vector database | Qdrant (hybrid dense + sparse search) |
-| Dense embeddings | `all-MiniLM-L6-v2` (SentenceTransformers) |
-| Sparse embeddings | `Qdrant/bm25` (fastembed) |
-| Fusion | Reciprocal Rank Fusion (RRF) |
-| Reranking | `cross-encoder/ms-marco-MiniLM-L-12-v2` |
-| Image captioning | Vision API |
-| API | FastAPI + Uvicorn |
-| Observability | Prometheus client |
-| Evaluation | Custom Hit@K / MRR / NDCG@K framework |
+## Tech stack
 
-## Evaluation Results
+- **Vector DB:** Qdrant (dense + sparse hybrid collections)
+- **Dense embeddings:** `all-MiniLM-L6-v2` (sentence-transformers)
+- **Sparse embeddings:** BM25 via `fastembed`
+- **Fusion:** Reciprocal Rank Fusion (RRF)
+- **Reranking:** `cross-encoder/ms-marco-MiniLM-L-12-v2`
+- **Image captioning:** Claude (Anthropic) and Gemini vision models
+- **API layer:** FastAPI
+- **Observability:** Prometheus metrics (`prometheus_client`)
 
-A golden query set of 9 queries (image-based, text-based, and a deliberate no-match query) was used to evaluate the full production pipeline (fusion + rerank):
-
-| Metric | Average |
-|---|---|
-| Hit@5 | 0.889 |
-| MRR | 0.833 |
-| NDCG@5 | 0.742 |
-
-- 8 of 9 queries retrieved the correct paper in the top 5.
-- The single deliberate "no relevant match" query (unrelated to the corpus) correctly scored 0 across all metrics — confirming the system doesn't force false positives.
-- One query saw the correct paper ranked #2 instead of #1, due to topical overlap with an image caption from a different paper — a known characteristic of cross-encoder reranking on broad queries, not a pipeline defect.
-
-Full query-by-query breakdown is reproducible via `run_eval.py`.
-
-## API
-
-The pipeline is served via FastAPI with three endpoints:
-
-- **`POST /search`** — accepts `{"query": str, "top_k": int}`, returns ranked results (paper ID, content type, text/caption, rerank score)
-- **`GET /health`** — checks Qdrant connectivity
-- **`GET /metrics`** — Prometheus-formatted metrics (`search_requests_total`, `search_request_latency_seconds`, `search_errors_total`)
-
-### Running locally
+## Setup
 
 ```bash
-# Start Qdrant (persistent, auto-restarting)
-docker run -d --name qdrant --restart unless-stopped -p 6333:6333 -v "${PWD}/qdrant_storage:/qdrant/storage" qdrant/qdrant
-
-# Start the API
-python -m uvicorn main:app --reload --port 8000
+git clone https://github.com/ahmadml060/multimodal-rag.git
+cd multimodal-rag
+python -m venv venv
+venv\Scripts\activate      # Windows
+pip install -r requirements.txt
 ```
 
-### Example request
+Set your API keys as environment variables (do not hardcode):
+
+```bash
+setx ANTHROPIC_API_KEY "your-key-here"
+setx GEMINI_API_KEY "your-key-here"
+```
+
+Start a local Qdrant instance (Docker):
+
+```bash
+docker run -p 6333:6333 qdrant/qdrant
+```
+
+## Running the pipeline
+
+```bash
+python download_papers.py        # or place PDFs manually in papers/
+python extract_content.py
+python extract_images.py
+python caption_images.py
+python generate_embeddings.py
+python upload_to_qdrant_hybrid.py
+```
+
+## Running the search API
+
+```bash
+uvicorn main:app --reload
+```
+
+Example query:
 
 ```bash
 curl -X POST http://localhost:8000/search \
   -H "Content-Type: application/json" \
-  -d '{"query": "photo of horses in a field", "top_k": 3}'
+  -d '{"query": "attention mechanism in transformers", "top_k": 5}'
 ```
 
-## Project Structure
+Health check: `GET /health`
+Metrics: `GET /metrics`
 
-```
-├── extract_content.py          # PDF text extraction
-├── extract_images.py           # PDF image extraction
-├── caption_images_gemini.py    # Vision API captioning for extracted images
-├── generate_embeddings.py      # Dense + sparse embedding generation
-├── upload_to_qdrant_hybrid.py  # Uploads text + image embeddings to Qdrant
-├── hybrid_search.py            # Core RRF fusion search logic
-├── rerank_search.py            # Cross-encoder reranking demo
-├── eval_dataset.py             # Golden query set for evaluation
-├── eval_metrics.py             # Hit@K, MRR, NDCG@K implementations
-├── run_eval.py                 # Runs golden queries through the full pipeline, reports metrics
-├── main.py                     # FastAPI app (search, health, metrics endpoints)
-└── qdrant_storage/              # Persistent Qdrant data volume
+## Evaluation
+
+```bash
+python run_eval.py
 ```
 
-## Future Improvements
+Reports retrieval quality metrics (see `eval_metrics.py`) against a labeled query/relevance dataset (`eval_dataset.py`).
 
-- **GPU acceleration** — cross-encoder reranking currently runs on CPU (~5s per query, the dominant cost in the pipeline). Moving to a CUDA-enabled GPU would reduce this significantly.
-- **Smaller reranker / reduced candidate pool** — a lighter cross-encoder (e.g. `ms-marco-MiniLM-L-6-v2`) or a smaller fusion candidate pool would trade a small amount of ranking quality for meaningfully faster response times.
-- **Expanded golden query set** — the current evaluation set (9 queries) is a solid start; a larger, more diverse set would produce more statistically robust metrics.
-- **Docker Compose** — packaging Qdrant + the API together for one-command deployment.
-- **CRUD endpoints** — currently papers are ingested via standalone scripts; API-driven data management could be added if needed.
+## Notes
+
+- `qdrant_storage/` (local Qdrant data) and `venv/` are excluded from version control — regenerate by running the pipeline above.
+- PDFs in `papers/` are the source documents used to build the index.
+- This project was built as an applied portfolio piece demonstrating hybrid retrieval, multimodal grounding, and production-oriented API design (health checks, metrics, reranking) rather than a bare vector-search demo.
