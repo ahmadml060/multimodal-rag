@@ -7,3 +7,6 @@ __pycache__/
 .ipynb_checkpoints/
 
 qdrant_snapshots_backup/
+
+papers/
+extracted_images/
