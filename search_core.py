@@ -1,15 +1,20 @@
+import os
+
 from qdrant_client import QdrantClient
 from qdrant_client.models import Prefetch, FusionQuery, Fusion, SparseVector
 from sentence_transformers import SentenceTransformer, CrossEncoder
 from fastembed import SparseTextEmbedding
 
-COLLECTION_NAME = "paper_chunks"
-CANDIDATE_POOL = 20
+QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
+COLLECTION_NAME = os.getenv("COLLECTION_NAME", "paper_chunks")
+CANDIDATE_POOL = int(os.getenv("CANDIDATE_POOL", "20"))
+DENSE_MODEL = os.getenv("DENSE_MODEL", "all-MiniLM-L6-v2")
+RERANK_MODEL = os.getenv("RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L-12-v2")
 
-client = QdrantClient(url="http://localhost:6333")
-dense_model = SentenceTransformer("all-MiniLM-L6-v2")
+client = QdrantClient(url=QDRANT_URL)
+dense_model = SentenceTransformer(DENSE_MODEL)
 sparse_model = SparseTextEmbedding(model_name="Qdrant/bm25")
-reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-12-v2")
+reranker = CrossEncoder(RERANK_MODEL)
 
 
 def ranked_candidates(query: str):

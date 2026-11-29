@@ -1,0 +1,11 @@
+venv/
+.git/
+__pycache__/
+*.pyc
+.env
+.ipynb_checkpoints/
+qdrant_storage/
+qdrant_snapshots_backup/
+*.snapshot
+papers/
+extracted_images/

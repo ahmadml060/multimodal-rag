@@ -3,7 +3,7 @@ import time
 from typing import List, Optional
 
 from fastapi import FastAPI
-from fastapi.responses import Response
+from fastapi.responses import Response, JSONResponse
 from pydantic import BaseModel
 from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
 
@@ -71,15 +71,13 @@ def run_search(query: str, top_k: int) -> SearchResponse:
         threshold=ABSTAIN_THRESHOLD, results=results,
     )
 
-
 @app.get("/health")
 def health():
     try:
         client.get_collection(COLLECTION_NAME)
         return {"status": "ok"}
     except Exception as e:
-        return {"status": "error", "detail": str(e)}
-
+        return JSONResponse(status_code=503, content={"status": "error", "detail": str(e)})
 
 @app.get("/metrics")
 def metrics():
