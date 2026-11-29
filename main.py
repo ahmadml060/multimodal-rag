@@ -1,29 +1,27 @@
+import os
 import time
+from typing import List, Optional
+
 from fastapi import FastAPI
 from fastapi.responses import Response
 from pydantic import BaseModel
 from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
 
-from qdrant_client import QdrantClient
-from qdrant_client.models import Prefetch, FusionQuery, Fusion, SparseVector
-from sentence_transformers import SentenceTransformer, CrossEncoder
-from fastembed import SparseTextEmbedding
+from search_core import client, COLLECTION_NAME, ranked_candidates
 
 app = FastAPI(title="Multimodal RAG Search API")
 
-# --- Load models once at startup ---
-client = QdrantClient(url="http://localhost:6333")
-dense_model = SentenceTransformer('all-MiniLM-L6-v2')
-sparse_model = SparseTextEmbedding(model_name="Qdrant/bm25")
-reranker = CrossEncoder('cross-encoder/ms-marco-MiniLM-L-12-v2')
-
-COLLECTION_NAME = "paper_chunks"
-CANDIDATE_POOL = 20
+# Abstain when the best rerank score is below this value.
+# Set via environment variable after calibration, e.g. setx ABSTAIN_THRESHOLD "-3.0"
+# Unset = never abstain (original behaviour).
+_raw_threshold = os.getenv("ABSTAIN_THRESHOLD")
+ABSTAIN_THRESHOLD: Optional[float] = float(_raw_threshold) if _raw_threshold else None
 
 # --- Prometheus metrics ---
 REQUEST_COUNT = Counter("search_requests_total", "Total search requests")
 REQUEST_LATENCY = Histogram("search_request_latency_seconds", "Search request latency")
 ERROR_COUNT = Counter("search_errors_total", "Total search errors")
+ABSTAIN_COUNT = Counter("search_abstentions_total", "Searches where the system abstained")
 
 
 class SearchRequest(BaseModel):
@@ -38,39 +36,40 @@ class SearchResult(BaseModel):
     rerank_score: float
 
 
-def run_search(query: str, top_k: int):
-    dense_vector = dense_model.encode(query).tolist()
-    sparse_embedding = list(sparse_model.embed([query]))[0]
-    sparse_vector = SparseVector(
-        indices=sparse_embedding.indices.tolist(),
-        values=sparse_embedding.values.tolist()
+class SearchResponse(BaseModel):
+    abstained: bool
+    top_score: Optional[float]
+    threshold: Optional[float]
+    results: List[SearchResult]
+
+
+def run_search(query: str, top_k: int) -> SearchResponse:
+    ranked = ranked_candidates(query)
+    top_score = ranked[0][1] if ranked else None
+
+    abstained = ABSTAIN_THRESHOLD is not None and (
+        top_score is None or top_score < ABSTAIN_THRESHOLD
     )
+    if abstained:
+        ABSTAIN_COUNT.inc()
+        return SearchResponse(
+            abstained=True, top_score=top_score,
+            threshold=ABSTAIN_THRESHOLD, results=[],
+        )
 
-    candidates = client.query_points(
-        collection_name=COLLECTION_NAME,
-        prefetch=[
-            Prefetch(query=dense_vector, using="dense", limit=CANDIDATE_POOL),
-            Prefetch(query=sparse_vector, using="sparse", limit=CANDIDATE_POOL),
-        ],
-        query=FusionQuery(fusion=Fusion.RRF),
-        limit=CANDIDATE_POOL,
-    )
-
-    pairs = [(query, hit.payload['text']) for hit in candidates.points]
-    rerank_scores = reranker.predict(pairs)
-
-    scored = list(zip(candidates.points, rerank_scores))
-    scored.sort(key=lambda x: x[1], reverse=True)
-
-    results = []
-    for hit, score in scored[:top_k]:
-        results.append(SearchResult(
+    results = [
+        SearchResult(
             paper_id=hit.payload.get("paper_id", "unknown"),
             content_type=hit.payload.get("content_type", "text"),
             text=hit.payload.get("text", "")[:300],
-            rerank_score=float(score),
-        ))
-    return results
+            rerank_score=score,
+        )
+        for hit, score in ranked[:top_k]
+    ]
+    return SearchResponse(
+        abstained=False, top_score=top_score,
+        threshold=ABSTAIN_THRESHOLD, results=results,
+    )
 
 
 @app.get("/health")
@@ -87,13 +86,12 @@ def metrics():
     return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
 
-@app.post("/search", response_model=list[SearchResult])
+@app.post("/search", response_model=SearchResponse)
 def search(request: SearchRequest):
     REQUEST_COUNT.inc()
     start = time.time()
     try:
-        results = run_search(request.query, request.top_k)
-        return results
+        return run_search(request.query, request.top_k)
     except Exception:
         ERROR_COUNT.inc()
         raise
